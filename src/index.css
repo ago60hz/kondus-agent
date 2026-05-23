@@ -1,0 +1,149 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─── fonts only in @theme (static values, not CSS-var references) ─── */
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+}
+
+/* ─── @theme inline: shadcn token mappings + Tiramisu extensions ───── */
+@theme inline {
+  --font-heading:                    var(--font-sans);
+  --font-sans:                       'Geist Variable', sans-serif;
+
+  /* shadcn semantic tokens */
+  --color-background:                var(--background);
+  --color-foreground:                var(--foreground);
+  --color-card:                      var(--card);
+  --color-card-foreground:           var(--card-foreground);
+  --color-popover:                   var(--popover);
+  --color-popover-foreground:        var(--popover-foreground);
+  --color-primary:                   var(--primary);
+  --color-primary-foreground:        var(--primary-foreground);
+  --color-secondary:                 var(--secondary);
+  --color-secondary-foreground:      var(--secondary-foreground);
+  --color-muted:                     var(--muted);
+  --color-muted-foreground:          var(--muted-foreground);
+  --color-accent:                    var(--accent);
+  --color-accent-foreground:         var(--accent-foreground);
+  --color-destructive:               var(--destructive);
+  --color-border:                    var(--border);
+  --color-input:                     var(--input);
+  --color-ring:                      var(--ring);
+  --color-chart-1:                   var(--chart-1);
+  --color-chart-2:                   var(--chart-2);
+  --color-chart-3:                   var(--chart-3);
+  --color-chart-4:                   var(--chart-4);
+  --color-chart-5:                   var(--chart-5);
+  --color-sidebar:                   var(--sidebar);
+  --color-sidebar-foreground:        var(--sidebar-foreground);
+  --color-sidebar-primary:           var(--sidebar-primary);
+  --color-sidebar-primary-foreground:var(--sidebar-primary-foreground);
+  --color-sidebar-accent:            var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border:            var(--sidebar-border);
+  --color-sidebar-ring:              var(--sidebar-ring);
+
+  --radius-sm:  calc(var(--radius) * 0.6);
+  --radius-md:  calc(var(--radius) * 0.8);
+  --radius-lg:  var(--radius);
+  --radius-xl:  calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* ── Tiramisu design-system tokens ─────────────────────────────── */
+  --color-accent:          var(--accent);          /* #007AFF  → bg-accent / text-accent      */
+  --color-ai:              var(--ai);              /* #6366F1  → bg-ai / text-ai              */
+  --color-ai-soft:         var(--ai-soft);         /* indigo/8%→ bg-ai-soft                   */
+  --color-positive:        var(--positive);        /* #16A34A  → text-positive / bg-positive  */
+  --color-positive-soft:   var(--positive-soft);   /* green/10%→ bg-positive-soft             */
+  --color-negative:        var(--negative);        /* #DC2626  → text-negative / bg-negative  */
+  --color-negative-soft:   var(--negative-soft);   /* red/8%   → bg-negative-soft             */
+  --color-warning:         var(--warning);         /* #D97706  → text-warning                 */
+  --color-bg-page:         var(--bg-page);         /* #F5F5F5  → bg-bg-page                   */
+  --color-bg-base:         var(--bg-base);         /* #FFFFFF  → bg-bg-base                   */
+  --color-bg-subtle:       var(--bg-subtle);       /* #F5F5F5  → bg-bg-subtle                 */
+  --color-border-faint:    var(--border-faint);    /* black/4% → border-border-faint          */
+  --color-text-primary:    var(--text-primary);    /* black/90%→ text-text-primary            */
+  --color-text-secondary:  var(--text-secondary);  /* black/50%→ text-text-secondary          */
+  --color-text-tertiary:   var(--text-tertiary);   /* black/25%→ text-text-tertiary           */
+}
+
+/* ─── canonical CSS variable values ────────────────────────────────── */
+:root {
+  /* shadcn semantic base */
+  --background:                oklch(1 0 0);
+  --foreground:                rgba(0, 0, 0, 0.90);
+  --card:                      oklch(1 0 0);
+  --card-foreground:           rgba(0, 0, 0, 0.90);
+  --popover:                   oklch(1 0 0);
+  --popover-foreground:        rgba(0, 0, 0, 0.90);
+  --primary:                   #000000;
+  --primary-foreground:        #FFFFFF;
+  --secondary:                 oklch(0.97 0 0);
+  --secondary-foreground:      oklch(0.205 0 0);
+  --muted:                     oklch(0.97 0 0);
+  --muted-foreground:          rgba(0, 0, 0, 0.50);
+  --destructive:               #DC2626;
+  --input:                     rgba(0, 0, 0, 0.08);
+  --ring:                      rgba(0, 0, 0, 0.25);
+  --chart-1:                   oklch(0.87 0 0);
+  --chart-2:                   oklch(0.556 0 0);
+  --chart-3:                   oklch(0.439 0 0);
+  --chart-4:                   oklch(0.371 0 0);
+  --chart-5:                   oklch(0.269 0 0);
+  --radius:                    0.625rem;
+  --sidebar:                   #FFFFFF;
+  --sidebar-foreground:        rgba(0, 0, 0, 0.90);
+  --sidebar-primary:           #000000;
+  --sidebar-primary-foreground:#FFFFFF;
+  --sidebar-accent:            #F5F5F5;
+  --sidebar-accent-foreground: rgba(0, 0, 0, 0.90);
+  --sidebar-border:            rgba(0, 0, 0, 0.08);
+  --sidebar-ring:              rgba(0, 0, 0, 0.25);
+
+  /* ── Tiramisu design tokens (canonical values) ──────────────────── */
+  --accent:          #007AFF;
+  --accent-foreground: #FFFFFF;
+  --border:          rgba(0, 0, 0, 0.08);
+
+  --ai:              #6366F1;
+  --ai-soft:         rgba(99, 102, 241, 0.08);
+  --positive:        #16A34A;
+  --positive-soft:   rgba(22, 163, 74, 0.10);
+  --negative:        #DC2626;
+  --negative-soft:   rgba(220, 38, 38, 0.08);
+  --warning:         #D97706;
+  --bg-page:         #F5F5F5;
+  --bg-base:         #FFFFFF;
+  --bg-subtle:       #F5F5F5;
+  --border-faint:    rgba(0, 0, 0, 0.04);
+  --text-primary:    rgba(0, 0, 0, 0.90);
+  --text-secondary:  rgba(0, 0, 0, 0.50);
+  --text-tertiary:   rgba(0, 0, 0, 0.25);
+}
+
+/* ─── base layer ────────────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #FFFFFF;
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+  }
+}
