@@ -144,7 +144,7 @@ export default function Guardrails() {
             <Slider
               value={[state.ceilValue]}
               min={2000} max={20000} step={1000}
-              onValueChange={([v]) => dispatch({ type: 'SET_CEIL', payload: v })}
+              onValueChange={(val) => dispatch({ type: 'SET_CEIL', payload: (val as number[])[0] })}
               className={SLIDER_DS}
             />
             <div className="flex justify-between mt-1.5">
@@ -167,7 +167,7 @@ export default function Guardrails() {
             <Slider
               value={[state.dailyLimit]}
               min={10000} max={100000} step={5000}
-              onValueChange={([v]) => dispatch({ type: 'SET_DAILY', payload: v })}
+              onValueChange={(val) => dispatch({ type: 'SET_DAILY', payload: (val as number[])[0] })}
               className={SLIDER_DS}
             />
             <div className="flex justify-between mt-1.5">

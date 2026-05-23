@@ -12,7 +12,7 @@ interface AvatarProps {
 
 export function Avatar({ seed, variant = 'person', size = 32 }: AvatarProps) {
   const src = useMemo(() => {
-    const style = variant === 'bot' ? bottts : avataaars
+    const style = (variant === 'bot' ? bottts : avataaars) as any
     return createAvatar(style, { seed }).toDataUri()
   }, [seed, variant])
 

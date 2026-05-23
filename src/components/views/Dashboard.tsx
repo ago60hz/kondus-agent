@@ -107,7 +107,7 @@ function TreasuryChart() {
             tickLine={false} axisLine={false} interval={4} dy={4} />
           <YAxis width={36} tickFormatter={compactUsd}
             tick={{ fontSize: 10, fill: 'rgba(0,0,0,0.30)', fontFamily: 'inherit' }} tickLine={false} axisLine={false} />
-          <Tooltip content={(p) => <ChartTooltip {...p} formatter={(v) => `$${v.toLocaleString('en-US')}`} />}
+          <Tooltip content={(p) => <ChartTooltip {...(p as any)} formatter={(v) => `$${v.toLocaleString('en-US')}`} />}
             cursor={{ stroke: 'rgba(0,0,0,0.08)', strokeWidth: 1 }} />
           <Line type="monotone" dataKey="balance" stroke="#000" strokeWidth={1.5}
             dot={false} activeDot={{ r: 3, fill: '#000', strokeWidth: 0 }} isAnimationActive={false} />
@@ -138,7 +138,7 @@ function SavingsChart() {
             tickLine={false} axisLine={false} interval={4} dy={4} />
           <YAxis width={36} tickFormatter={compactUsd}
             tick={{ fontSize: 10, fill: 'rgba(0,0,0,0.30)', fontFamily: 'inherit' }} tickLine={false} axisLine={false} />
-          <Tooltip content={(p) => <ChartTooltip {...p} formatter={(v) => `$${v.toLocaleString('en-US')}`} />}
+          <Tooltip content={(p) => <ChartTooltip {...(p as any)} formatter={(v) => `$${v.toLocaleString('en-US')}`} />}
             cursor={{ stroke: 'rgba(0,0,0,0.08)', strokeWidth: 1 }} />
           <Line type="monotone" dataKey="saved" stroke="#000" strokeWidth={1.5}
             dot={false} activeDot={{ r: 3, fill: '#000', strokeWidth: 0 }} isAnimationActive={false} />
@@ -170,7 +170,7 @@ function SettledChart() {
             tickLine={false} axisLine={false} interval={4} dy={4} />
           <YAxis width={36} tickFormatter={compactUsd}
             tick={{ fontSize: 10, fill: 'rgba(0,0,0,0.30)', fontFamily: 'inherit' }} tickLine={false} axisLine={false} />
-          <Tooltip content={(p) => <ChartTooltip {...p} formatter={(v) => `$${v.toLocaleString('en-US')}`} />}
+          <Tooltip content={(p) => <ChartTooltip {...(p as any)} formatter={(v) => `$${v.toLocaleString('en-US')}`} />}
             cursor={{ stroke: 'rgba(0,0,0,0.08)', strokeWidth: 1 }} />
           <Line type="monotone" dataKey="amount" stroke="#000" strokeWidth={1.5}
             dot={false} activeDot={{ r: 3, fill: '#000', strokeWidth: 0 }} isAnimationActive={false} />

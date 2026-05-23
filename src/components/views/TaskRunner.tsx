@@ -221,7 +221,7 @@ export default function TaskRunner() {
             {!streamDone && (
               <motion.span
                 animate={{ opacity: [1, 0] }}
-                transition={{ duration: 0.6, repeat: Infinity, ease: 'steps(1)' }}
+                transition={{ duration: 0.6, repeat: Infinity, ease: 'steps(1)' as any }}
                 className="inline-block w-[7px] h-[13px] bg-[rgba(255,255,255,0.50)] align-text-bottom"
               />
             )}

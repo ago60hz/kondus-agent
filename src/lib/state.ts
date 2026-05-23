@@ -1,4 +1,4 @@
-import { createContext, useContext, useReducer } from 'react'
+import { createContext, useContext } from 'react'
 
 // ─── State shape ────────────────────────────────────────────────────────────
 
