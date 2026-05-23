@@ -94,7 +94,7 @@ function TreasuryChart() {
       <div className="flex items-start justify-between">
         <div>
           <p className="text-[11px] text-[rgba(0,0,0,0.40)] mb-1">Treasury balance</p>
-          <p className="text-[22px] font-medium tabular-nums text-[rgba(0,0,0,0.90)] leading-none tracking-[-0.03em]">
+          <p className="text-[22px] font-medium tabular-nums text-[rgba(0,0,0,0.90)] leading-none tracking-[-0.01em]">
             ${last.toLocaleString('en-US')}
           </p>
         </div>
@@ -124,7 +124,7 @@ function SavingsChart() {
       <div className="flex items-start justify-between">
         <div>
           <p className="text-[11px] text-[rgba(0,0,0,0.40)] mb-1">Saved vs SWIFT</p>
-          <p className="text-[22px] font-medium tabular-nums text-[rgba(0,0,0,0.90)] leading-none tracking-[-0.03em]">
+          <p className="text-[22px] font-medium tabular-nums text-[rgba(0,0,0,0.90)] leading-none tracking-[-0.01em]">
             ${summaryStats.savedVsSwift.toLocaleString('en-US')}
           </p>
         </div>
@@ -157,7 +157,7 @@ function SettledChart() {
       <div className="flex items-start justify-between">
         <div>
           <p className="text-[11px] text-[rgba(0,0,0,0.40)] mb-1">Settled this month</p>
-          <p className="text-[22px] font-medium tabular-nums text-[rgba(0,0,0,0.90)] leading-none tracking-[-0.03em]">
+          <p className="text-[22px] font-medium tabular-nums text-[rgba(0,0,0,0.90)] leading-none tracking-[-0.01em]">
             ${summaryStats.settledMonth.toLocaleString('en-US')}
           </p>
         </div>
@@ -186,7 +186,7 @@ function AutoExecSparkline() {
     <div className="flex flex-col gap-2 w-[160px] shrink-0">
       <div>
         <p className="text-[11px] text-[rgba(0,0,0,0.40)] mb-1">Auto-executed</p>
-        <p className="text-[28px] font-medium tabular-nums text-[rgba(0,0,0,0.90)] leading-none tracking-[-0.03em]">
+        <p className="text-[22px] font-medium tabular-nums text-[rgba(0,0,0,0.90)] leading-none tracking-[-0.01em]" style={{ fontFamily: 'inherit' }}>
           {summaryStats.autoExecuteRate}%
         </p>
       </div>
@@ -445,7 +445,7 @@ export default function Dashboard() {
               USDC Balance
             </span>
             <div className="flex items-center gap-2">
-              <span className="text-[22px] font-medium text-[rgba(0,0,0,0.90)] tabular-nums tracking-[-0.03em] leading-none">
+              <span className="text-[22px] font-medium text-[rgba(0,0,0,0.90)] tabular-nums tracking-[-0.01em] leading-none">
                 {usdcFormatted}
               </span>
               <ChangeChip pct={balances.usdc.change} />
@@ -461,7 +461,7 @@ export default function Dashboard() {
               KES Balance
             </span>
             <div className="flex items-center gap-2">
-              <span className="text-[22px] font-medium text-[rgba(0,0,0,0.90)] tabular-nums tracking-[-0.03em] leading-none">
+              <span className="text-[22px] font-medium text-[rgba(0,0,0,0.90)] tabular-nums tracking-[-0.01em] leading-none">
                 KSh {balances.kes.value.toLocaleString('en-US')}
               </span>
               <ChangeChip pct={balances.kes.change} />
@@ -477,7 +477,7 @@ export default function Dashboard() {
               NGN Balance
             </span>
             <div className="flex items-center gap-2">
-              <span className="text-[22px] font-medium text-[rgba(0,0,0,0.90)] tabular-nums tracking-[-0.03em] leading-none">
+              <span className="text-[22px] font-medium text-[rgba(0,0,0,0.90)] tabular-nums tracking-[-0.01em] leading-none">
                 ₦{balances.ngn.value.toLocaleString('en-US')}
               </span>
               <ChangeChip pct={balances.ngn.change} />

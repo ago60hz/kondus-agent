@@ -165,7 +165,7 @@ export default function Sidebar() {
       </nav>
 
       {/* Agent status box */}
-      <div className="mx-2 mb-3 rounded-[10px] bg-[rgba(99,102,241,0.06)] px-3 py-2.5">
+      <div className="mx-2 rounded-[10px] bg-[rgba(99,102,241,0.06)] px-3 py-2.5">
         <div className="flex items-center gap-1.5 mb-1.5">
           {/* Pulsing indigo dot */}
           <span className="relative flex w-[6px] h-[6px] shrink-0">
@@ -179,6 +179,20 @@ export default function Sidebar() {
         <p className="text-[10px] text-[rgba(0,0,0,0.40)] leading-[1.5] font-mono">
           ERC-8004 · 0xA4F2c8e1
         </p>
+      </div>
+
+      {/* Powered by Maplerad */}
+      <div className="flex items-center gap-2 px-4 py-4">
+        {/* Maplerad logo mark */}
+        <div className="flex items-center justify-center w-[18px] h-[18px] rounded-[5px] shrink-0 bg-[#1A1A2E]"
+          style={{ background: 'linear-gradient(135deg, #0F3460 0%, #16213E 100%)' }}>
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+            <path d="M1.5 8V2.5L5 6.5L8.5 2.5V8" stroke="white" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        </div>
+        <span className="text-[10.5px] text-[rgba(0,0,0,0.35)] leading-none">
+          Powered by <span className="font-semibold text-[rgba(0,0,0,0.55)]">Maplerad</span>
+        </span>
       </div>
     </aside>
   )
